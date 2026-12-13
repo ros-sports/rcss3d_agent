@@ -25,7 +25,9 @@ rclcpp_components_register_node(${PROJECT_NAME}_node
   PLUGIN "rcss3d_agent_basic::Rcss3dAgentBasicNode"
   EXECUTABLE ${PROJECT_NAME})
 
-ament_target_dependencies(${PROJECT_NAME}_node ${THIS_PACKAGE_INCLUDE_DEPENDS})
+target_link_libraries(${PROJECT_NAME}_node PUBLIC
+  rcss3d_agent::rcss3d_agent
+  rclcpp_components::component)
 
 ament_export_targets(export_${PROJECT_NAME} HAS_LIBRARY_TARGET)
 ament_export_dependencies(${THIS_PACKAGE_INCLUDE_DEPENDS})
